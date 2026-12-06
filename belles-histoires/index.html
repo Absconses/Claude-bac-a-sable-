@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belles histoires pour une enfant de 4 ans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout : bandeau titre, barre de filtres collante, puis sections de fiches en grille. */
+:root{
+  --bg:#f3f6f5; --surface:#ffffff; --ink:#16262b; --muted:#566a70; --line:#d5e0e0;
+  --accent:#1E5A6B; --accent-ink:#ffffff; --gold:#FFC96B; --new:#1f7a33;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1c1418; --surface:#2a1e24; --ink:#f3e9ed; --muted:#bfa9b3; --line:#44323b; --accent:#FFC96B; --accent-ink:#2b1a22; --gold:#FFC96B; --new:#7ed492; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#1c1418; --surface:#2a1e24; --ink:#f3e9ed; --muted:#bfa9b3; --line:#44323b; --accent:#FFC96B; --accent-ink:#2b1a22; --gold:#FFC96B; --new:#7ed492; color-scheme:dark; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+header.top{background:#1E5A6B;color:#fff;padding:28px 20px 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top .wrap{padding:0}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:#FFC96B}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05;margin:.2em 0 .35em;text-wrap:balance}
+.lede{max-width:65ch;margin:0;color:#f0e2e8}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+input[type=search]{flex:1 1 220px}
+.chip{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip small{font-weight:400;opacity:.75}
+.dot{width:.8em;height:.8em;border-radius:50%;border:1px solid rgba(128,128,128,.6);flex:none;display:inline-block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#sub:empty{display:none}
+.count{font-size:.9rem;color:var(--muted);margin-left:auto}
+main{padding:18px 0 60px}
+h2{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:28px 0 12px;display:flex;align-items:center;gap:10px;text-wrap:balance}
+h2 .dot{width:.9em;height:.9em}
+h2 small{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.card{--cw:96px}.cov{width:var(--cw);border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.25);background-repeat:no-repeat}
+.noc{width:96px;aspect-ratio:2/3;border-radius:6px;background:#1E5A6B;color:#FFC96B;font-family:var(--display);font-weight:800;font-size:.8rem;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;overflow-wrap:anywhere}
+.card h3{font-size:1.02rem;line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
+.by{font-style:italic;color:var(--muted);font-size:.88rem;margin:.15em 0 0}
+.ed{font-size:.82rem;color:var(--muted);margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px}
+.pill.lv{background:#FFC96B;color:#2b1a22;border-color:#FFC96B}
+.pill.nv{color:var(--new);border-color:var(--new)}
+.res{margin:0;font-size:.92rem}
+.src{margin:.5em 0 0;font-size:.76rem;color:var(--muted)}
+.empty{padding:40px 0;color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding:18px 0 40px}
+footer p{max-width:75ch;margin:.4em 0}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.card{grid-template-columns:76px 1fr;gap:10px;--cw:76px}.noc{width:76px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Idées de lecture · 2 à 5 ans</div>
+  <h1>Belles histoires pour une enfant de 4 ans</h1>
+  <p class="lede"><span id="total">70</span> albums, comptines, contes et imagiers reconnus, à lire ensemble, chacun avec un court résumé et un âge conseillé.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <div class="row">
+    <input type="search" id="q" placeholder="Chercher un titre, un auteur, un mot du résumé" aria-label="Rechercher">
+    <select id="niv" aria-label="Âge"><option value="">Tous les âges</option><option value="2">Lisible à 2 ans</option><option value="3">Lisible à 3 ans</option><option value="4">Lisible à 4 ans</option><option value="5">Lisible à 5 ans</option></select>
+  </div>
+  <div class="row" id="rays" role="group" aria-label="Catégorie"></div>
+  <div class="row" id="sub" role="group" aria-label="Genre ou classe"></div>
+  <div class="row"><span class="count" id="count" aria-live="polite"></span></div>
+</div></div>
+<main><div class="wrap" id="list"><p class="empty">Chargement…</p></div></main>
+<footer><div class="wrap">
+  <p>Ces titres viennent des sélections bibliographiques d'un guide de littérature jeunesse. Ce sont des classiques et des valeurs sûres, faciles à trouver en librairie ou à emprunter en bibliothèque.</p>
+  <p>L'âge est un conseil, pour une lecture partagée avec un adulte. La couverture peut être celle d'une autre édition.</p>
+</div></footer>
+<script>
+const RAYS=["Histoires du soir","Comptines et chansons","Contes","Loups, cochons et contes détournés","Imagiers et découverte du monde"];
+const GEN=["Mythe et récit historique","Romance","Enquête","Aventure","SF et dystopie","Merveilleux et fantasy","Humour","Fantastique et frisson","Société / tranche de vie"];
+let DATA=[],ray="",cl="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function levels(n){const m=n.match(/\d/g)||[];if(!m.length)return[];const a=+m[0],b=+m[m.length-1];const r=[];for(let k=Math.max(a,b);k>=Math.min(a,b);k--)r.push(String(k));return r}
+function chip(label,n,on,col){return `<button type="button" class="chip" aria-pressed="${on}" data-v="${esc(label)}">${col?`<span class="dot" style="background:${col}"></span>`:""}${esc(label||"Tout")} <small>${n}</small></button>`}
+function drawChips(){
+  $("rays").innerHTML=chip("",DATA.length,ray==="")+RAYS.map(r=>chip(r,DATA.filter(d=>d.ray===r).length,ray===r)).join("");
+  let h="";
+  if(ray==="Romans"||ray==="Documentaires"){
+    const inr=DATA.filter(d=>d.ray===ray);
+    const cls=ray==="Romans"?GEN:[...new Set(inr.map(d=>d.cl))].sort();
+    h=chip("",inr.length,cl==="")+cls.map(c=>chip(c,inr.filter(d=>d.cl===c).length,cl===c,(inr.find(d=>d.cl===c)||{}).col)).join("");
+  }
+  $("sub").innerHTML=h;
+}
+function card(d){
+  let cov=`<div class="noc">${esc(d.t)}</div>`;
+  if(d.img){const [sh,x,y,w,h]=d.img;cov=`<div class="cov" role="img" aria-label="Couverture de ${esc(d.t)}" style="aspect-ratio:${w}/${h};background-image:url(s${sh}.jpg);background-size:calc(var(--cw)*${1600/1}/${w}) auto;background-position:calc(var(--cw)*${-x}/${w}) calc(var(--cw)*${-y}/${w})"></div>`}
+  return `<article class="card">${cov}<div><h3>${esc(d.t)}</h3><p class="by">${esc(d.a)}</p><p class="ed">${esc(d.ed)}</p>
+  <div class="pills"><span class="pill lv">${esc(d.niv)}</span>${d.cl?`<span class="pill"><span class="dot" style="background:${d.col}"></span>${esc(d.cl)}</span>`:""}${d.new?'<span class="pill nv">Nouveauté</span>':""}</div>
+  <p class="res">${esc(d.res)}</p></div></article>`}
+function draw(){
+  const q=norm($("q").value.trim()),nv=$("niv").value;
+  const f=DATA.filter(d=>(!ray||d.ray===ray)&&(!cl||d.cl===cl)&&(!nv||d.age<=+nv)&&(!q||d.k.includes(q)));
+  $("count").textContent=f.length+" titre"+(f.length>1?"s":"")+" affiché"+(f.length>1?"s":"");
+  if(!f.length){$("list").innerHTML='<p class="empty">Aucun titre ne correspond. Essayez un autre mot ou retirez un filtre.</p>';return}
+  const groups=[];const idx={};
+  for(const d of f){const key=d.ray+(d.cl?" · "+d.cl:"");if(!(key in idx)){idx[key]=groups.length;groups.push({key,col:d.col,items:[]})}groups[idx[key]].items.push(d)}
+  $("list").innerHTML=groups.map(g=>`<section><h2>${g.col?`<span class="dot" style="background:${g.col}"></span>`:""}${esc(g.key)} <small>${g.items.length} titre${g.items.length>1?"s":""}</small></h2><div class="grid">${g.items.map(card).join("")}</div></section>`).join("");
+}
+$("rays").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ray=b.dataset.v;cl="";drawChips();draw()});
+$("sub").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cl=b.dataset.v;drawChips();draw()});
+["q","niv"].forEach(id=>$(id).addEventListener("input",draw));
+fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;DATA.forEach(x=>x.k=norm([x.t,x.a,x.ed,x.res,x.cl,x.ray].join(" ")));$("total").textContent=DATA.length;drawChips();draw()})
+ .catch(()=>{$("list").innerHTML='<p class="empty">La liste n\'a pas pu être chargé. Rechargez la page.</p>'});
+</script>
+</body>
+</html>
