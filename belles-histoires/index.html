@@ -105,7 +105,7 @@ function card(d){
   if(d.img){const [sh,x,y,w,h]=d.img;cov=`<div class="cov" role="img" aria-label="Couverture de ${esc(d.t)}" style="aspect-ratio:${w}/${h};background-image:url(s${sh}.jpg);background-size:calc(var(--cw)*${1600/1}/${w}) auto;background-position:calc(var(--cw)*${-x}/${w}) calc(var(--cw)*${-y}/${w})"></div>`}
   return `<article class="card">${cov}<div><h3>${esc(d.t)}</h3><p class="by">${esc(d.a)}</p><p class="ed">${esc(d.ed)}</p>
   <div class="pills"><span class="pill lv">${esc(d.niv)}</span>${d.cl?`<span class="pill"><span class="dot" style="background:${d.col}"></span>${esc(d.cl)}</span>`:""}${d.new?'<span class="pill nv">Nouveauté</span>':""}</div>
-  <p class="res">${esc(d.res)}</p></div></article>`}
+  <p class="res">${esc(d.res)}</p><p class="src">Origine : ${esc(d.src)}</p></div></article>`}
 function draw(){
   const q=norm($("q").value.trim()),nv=$("niv").value;
   const f=DATA.filter(d=>(!ray||d.ray===ray)&&(!cl||d.cl===cl)&&(!nv||d.age<=+nv)&&(!q||d.k.includes(q)));
